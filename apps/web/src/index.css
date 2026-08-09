@@ -1,0 +1,17 @@
+@import "@fontsource-variable/golos-text";
+@import "@fontsource/spectral/600.css";
+@import "@fontsource/spectral/700.css";
+@import "@servify/ui/globals.css";
+@import "@servify/ui/theme.css";
+@source "../node_modules/streamdown/dist/index.js";
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}

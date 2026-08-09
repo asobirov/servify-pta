@@ -1,0 +1,11 @@
+{
+  "extends": "@servify/config/tsconfig.compiled.json",
+  "include": ["src/**/*.ts", "src/**/*.tsx", "env.ts"],
+  "exclude": ["node_modules"],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}

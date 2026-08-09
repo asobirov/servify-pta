@@ -1,0 +1,76 @@
+{
+  "name": "servify-pta",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*",
+      "tooling/*"
+    ],
+    "catalog": {
+      "dotenv-cli": "^11.0.0",
+      "zod": "^4.3.6",
+      "typescript": "^5",
+      "@types/bun": "^1.3.4",
+      "hono": "^4.8.2",
+      "@trpc/server": "^11.7.2",
+      "better-auth": "^1.4.17",
+      "ai": "^5.0.123",
+      "@ai-sdk/google": "^2.0.13",
+      "@trpc/tanstack-react-query": "^11.7.2",
+      "@trpc/client": "^11.7.2",
+      "@tanstack/react-query": "^5.90.20",
+      "@ai-sdk/react": "^2.0.125",
+      "@better-auth/expo": "^1.4.17",
+      "drizzle-orm": "^0.45.1",
+      "@types/pg": "^8.15.6"
+    },
+    "catalogs": {
+      "lingui": {
+        "@lingui/conf": "^5.9.0",
+        "@lingui/babel-plugin-lingui-macro": "^5.9.0",
+        "@lingui/core": "^5.9.0",
+        "@lingui/react": "^5.9.0",
+        "@lingui/metro-transformer": "^5.9.0"
+      },
+      "t3-oss": {
+        "@t3-oss/env-core": "^0.13.10"
+      },
+      "posthog": {
+        "posthog-react-native": "^4.24.0"
+      }
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "check": "oxlint && oxfmt --write",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "clean": "git clean -xdf node_modules",
+    "clean:workspaces": "turbo run clean",
+    "check-types": "turbo run check-types",
+    "typecheck": "turbo run check-types",
+    "dev:web": "turbo run dev --filter=@servify/web",
+    "db:push": "turbo run db:push --filter=@servify/db",
+    "db:studio": "turbo run db:studio --filter=@servify/db",
+    "db:generate": "turbo run db:generate --filter=@servify/db",
+    "db:migrate": "turbo run db:migrate --filter=@servify/db",
+    "db:start": "turbo run db:start --filter=@servify/db",
+    "db:watch": "turbo run db:watch --filter=@servify/db",
+    "db:stop": "turbo run db:stop --filter=@servify/db",
+    "db:down": "turbo run db:down --filter=@servify/db",
+    "build:cloudflare": "bun run --cwd apps/web build:cloudflare"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "dotenv-cli": "catalog:",
+    "oxfmt": "^0.19.0",
+    "oxlint": "^1.34.0",
+    "turbo": "^2.7.2",
+    "typescript": "catalog:"
+  },
+  "packageManager": "bun@1.3.4"
+}

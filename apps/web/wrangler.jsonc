@@ -1,0 +1,13 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "servify-web",
+  "main": "@tanstack/react-start/server-entry",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "servify.uz/*", "zone_name": "servify.uz" },
+    { "pattern": "www.servify.uz/*", "zone_name": "servify.uz" }
+  ],
+  "observability": { "enabled": true }
+}

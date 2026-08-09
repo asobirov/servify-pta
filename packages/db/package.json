@@ -1,0 +1,37 @@
+{
+  "name": "@servify/db",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts",
+    "./schema/*": "./src/schema/*.ts",
+    "./env": "./env.ts"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "check-types": "tsc --noEmit --emitDeclarationOnly false",
+    "clean": "git clean -xdf .cache .turbo dist node_modules",
+    "dev": "tsc -b",
+    "push": "bun with-env bun drizzle-kit push",
+    "generate": "bun with-env bun drizzle-kit generate",
+    "studio": "bun with-env bun drizzle-kit studio",
+    "migrate": "bun with-env bun drizzle-kit migrate",
+    "typecheck": "tsc --noEmit --emitDeclarationOnly false",
+    "with-env": "dotenv -e ../../.env --",
+    "db:start": "docker compose -f ../../docker-compose.yml up -d postgres",
+    "db:stop": "docker compose -f ../../docker-compose.yml stop postgres",
+    "db:down": "docker compose -f ../../docker-compose.yml down -v"
+  },
+  "dependencies": {
+    "@servify/env": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@servify/config": "workspace:*",
+    "@types/pg": "catalog:",
+    "dotenv-cli": "catalog:",
+    "drizzle-kit": "^0.31.8",
+    "typescript": "catalog:"
+  }
+}

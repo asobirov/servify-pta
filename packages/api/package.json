@@ -1,0 +1,38 @@
+{
+  "name": "@servify/api",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "check-types": "tsc --noEmit --emitDeclarationOnly false",
+    "clean": "git clean -xdf .cache .turbo dist node_modules",
+    "dev": "tsc -b",
+    "typecheck": "tsc --noEmit --emitDeclarationOnly false"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "catalog:",
+    "@servify/auth": "workspace:*",
+    "@servify/db": "workspace:*",
+    "@servify/i18n": "workspace:*",
+    "@servify/validators": "workspace:*",
+    "@trpc/client": "catalog:",
+    "@trpc/server": "catalog:",
+    "@types/pg": "catalog:",
+    "ai": "catalog:",
+    "drizzle-orm": "catalog:",
+    "hono": "catalog:",
+    "negotiator": "^1.0.0",
+    "superjson": "^2.2.6",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@servify/config": "workspace:*",
+    "@types/negotiator": "^0.6.4",
+    "typescript": "catalog:"
+  }
+}

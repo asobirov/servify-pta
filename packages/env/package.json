@@ -1,0 +1,25 @@
+{
+  "name": "@servify/env",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./auth": "./src/auth.ts",
+    "./db": "./src/db.ts",
+    "./native": "./src/native.ts",
+    "./posthog-native": "./src/posthog-native.ts",
+    "./server": "./src/server.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@t3-oss/env-core": "catalog:t3-oss",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@servify/config": "workspace:*",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
+  }
+}

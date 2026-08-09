@@ -1,0 +1,26 @@
+{
+  "name": "@servify/auth",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./env": "./env.ts",
+    "./plugins/telegram": "./src/plugins/telegram/index.ts",
+    "./plugins/telegram/client": "./src/plugins/telegram/client.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "clean": "git clean -xdf .cache .turbo dist node_modules"
+  },
+  "dependencies": {
+    "@better-auth/expo": "catalog:",
+    "@servify/db": "workspace:*",
+    "@servify/env": "workspace:*",
+    "better-auth": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@servify/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

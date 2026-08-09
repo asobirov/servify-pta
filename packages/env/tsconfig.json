@@ -1,0 +1,8 @@
+{
+  "extends": "@servify/config/tsconfig.base.json",
+  "compilerOptions": {
+    "strictNullChecks": true,
+    "types": ["bun"]
+  },
+  "include": ["src"]
+}

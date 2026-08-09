@@ -1,0 +1,20 @@
+{
+  "name": "@servify/i18n",
+  "type": "module",
+  "exports": {
+    "./base": "./src/base.ts",
+    "./languages": "./src/languages.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "check-types": "tsc --noEmit --emitDeclarationOnly false",
+    "clean": "git clean -xdf .cache .turbo dist node_modules",
+    "dev": "tsc",
+    "typecheck": "tsc --noEmit --emitDeclarationOnly false"
+  },
+  "devDependencies": {
+    "@lingui/conf": "catalog:lingui",
+    "@servify/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}
